@@ -140,7 +140,20 @@ function dv_render_embedded_login_form() {
 			<?php
 			// Fields that other plugins add to the standard login form (e.g. a captcha),
 			// required by their checks in the core login.
+			// WP 2FA adds a "Log in with a passkey" button to every form that runs
+			// login_form, but its script loads only on wp-login.php and on the WooCommerce
+			// form, and looks for #user_login or #username: here the button would do
+			// nothing. It is left out of this form; passkeys work on wp-login.php, and the
+			// password plus code works here.
+			$dv_passkey_button   = array( 'WP2FA\\Methods\\Passkeys', 'add_to_admin_login_page' );
+			$dv_passkey_priority = has_action( 'login_form', $dv_passkey_button );
+			if ( false !== $dv_passkey_priority ) {
+				remove_action( 'login_form', $dv_passkey_button, $dv_passkey_priority );
+			}
 			do_action( 'login_form' );
+			if ( false !== $dv_passkey_priority ) {
+				add_action( 'login_form', $dv_passkey_button, $dv_passkey_priority );
+			}
 			?>
 
 			<p>

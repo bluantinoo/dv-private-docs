@@ -4,7 +4,7 @@ Tags: private documents, client portal, protected downloads, file sharing, wpml
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,7 +88,7 @@ If you keep the site in git, version `private-docs/.htaccess` and `private-docs/
 
 = Does it work with two-factor authentication? =
 
-Yes. The embedded login form signs users in with `wp_signon()`, the function behind `wp-login.php`, so a two-factor plugin that asks for the code after the password shows its code screen and then sends the user back to the page they came from (tested with WP 2FA). Plugins that add the code field to the login screen with JavaScript (e.g. Wordfence Login Security) cannot finish there: the form shows a link to the login page (not tested). To let users turn on two-factor authentication without going to the dashboard, put the plugin's own setup shortcode on the profile page (for WP 2FA: `[wp-2fa-setup-form]`).
+Yes. The embedded login form signs users in with `wp_signon()`, the function behind `wp-login.php`, so a two-factor plugin that asks for the code after the password shows its code screen and then sends the user back to the page they came from (tested with WP 2FA; its passkey button is left out of this form, passkeys work on `wp-login.php`). Plugins that add the code field to the login screen with JavaScript (e.g. Wordfence Login Security) cannot finish there: the form shows a link to the login page (not tested). To let users turn on two-factor authentication without going to the dashboard, put the plugin's own setup shortcode on the profile page (for WP 2FA: `[wp-2fa-setup-form]`).
 
 = What happens to the documents if I delete the plugin? =
 
@@ -173,6 +173,9 @@ Example: `[dv_user_menu]`
 
 == Changelog ==
 
+= 1.3.3 =
+* Fix: with WP 2FA and passkeys enabled, the embedded login form showed WP 2FA's "Log in with a passkey" button, which did nothing there: WP 2FA loads its script only on `wp-login.php` and on the WooCommerce form, and looks for fields this form does not have. The button is no longer printed in the embedded form. Passkeys keep working on `wp-login.php`; the password plus the two-factor code works in the embedded form as before.
+
 = 1.3.2 =
 * Fix: with Complianz and opt-in consent, Turnstile asked for cookie consent on a first visit, because Complianz reports even the `functional` category as not granted until the banner is used. The `functional` category no longer asks for consent.
 
@@ -221,6 +224,9 @@ Example: `[dv_user_menu]`
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.3.3 =
+With WP 2FA, the embedded login form no longer shows a passkey button that did not work there. Purge the page cache after updating.
 
 = 1.3.2 =
 Turnstile no longer asks for cookie consent when Complianz is active.

@@ -50,6 +50,8 @@ A wrong username or password, or a failed anti-bot check, comes back to the same
 
 Versions before 1.3.0 logged in through an AJAX endpoint that set the cookies itself: a two-factor plugin withdrew the session as it should, but the form could not show the challenge and stopped working for users who had to give a second factor.
 
+WP 2FA also adds a "Log in with a passkey" button to every form that runs `login_form`. Its script loads only on `wp-login.php` and on the WooCommerce form and looks for fields this form does not have, so from 1.3.3 the button is left out of the embedded form: passkeys work on `wp-login.php`, the password plus the code works here.
+
 To let users turn on two-factor authentication without going to the dashboard, put the two-factor plugin's own setup shortcode on the profile page (for WP 2FA, `[wp-2fa-setup-form]`).
 
 ## Anti-bot check
