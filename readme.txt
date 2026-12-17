@@ -4,7 +4,7 @@ Tags: private documents, client portal, protected downloads, file sharing, wpml
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.3.3
+Stable tag: 1.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,9 @@ Example: `[dv_user_menu]`
 
 == Changelog ==
 
+= 1.4.0 =
+* New: filter `dv_user_menu_links` to add links to the `[dv_user_menu]` menu, between "My Documents" and "My Profile" (for example a page of your own inside the reserved area). Nothing changes until something uses it.
+
 = 1.3.3 =
 * Fix: with WP 2FA and passkeys enabled, the embedded login form showed WP 2FA's "Log in with a passkey" button, which did nothing there: WP 2FA loads its script only on `wp-login.php` and on the WooCommerce form, and looks for fields this form does not have. The button is no longer printed in the embedded form. Passkeys keep working on `wp-login.php`; the password plus the two-factor code works in the embedded form as before.
 
@@ -224,6 +227,9 @@ Example: `[dv_user_menu]`
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Adds the `dv_user_menu_links` filter for extra links in the user menu. Nothing changes until something uses it.
 
 = 1.3.3 =
 With WP 2FA, the embedded login form no longer shows a passkey button that did not work there. Purge the page cache after updating.

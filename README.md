@@ -91,6 +91,19 @@ The full manual is in [docs/manual.md](docs/manual.md); the template system in [
 
 **Login form hooks.** `dv_after_login_form_wrapper` (inside the wrapper, before the form) and `dv_after_login_form` (after the form). The two "Content Before/After Login Form" settings use them.
 
+**User menu links.** Filter `dv_user_menu_links` (`$links`, `$current_page_id`) adds links to `[dv_user_menu]` between "My Documents" and "My Profile". Each link is an array with `url`, `label`, and optionally `class` and `current` (true marks it as the current page):
+
+```php
+add_filter( 'dv_user_menu_links', function ( $links, $page_id ) {
+	$links[] = array(
+		'url'     => get_permalink( 123 ),
+		'label'   => __( 'Send a file', 'my-plugin' ),
+		'current' => 123 === $page_id,
+	);
+	return $links;
+}, 10, 2 );
+```
+
 **Options per language.** Settings that change with the language (pages, redirect page, email templates, the login form texts) are stored with a language suffix, `dv_list_page_en`, with the base option as fallback, rather than through WPML String Translation. The settings screen follows the WPML language switcher in the admin bar: switch language, edit, save. Reading one in your own code:
 
 ```php

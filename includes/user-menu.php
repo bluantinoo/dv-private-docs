@@ -109,6 +109,32 @@ function dv_user_menu_shortcode( $atts ) {
 				<a href="<?php echo esc_url( $documents_url ); ?>" class="<?php echo esc_attr( $documents_class ); ?>">
 					<?php esc_html_e( 'My Documents', 'dv-private-docs' ); ?>
 				</a>
+				<?php
+				/**
+				 * Extra links for logged-in users, printed between "My Documents" and "My Profile".
+				 *
+				 * Each link is an array with 'url' and 'label' (required), 'class' (extra CSS
+				 * classes) and 'current' (true marks it as the current page, like the built-in links).
+				 *
+				 * @since 1.4.0
+				 *
+				 * @param array $links           Links to add. Default empty.
+				 * @param int   $current_page_id ID of the page being displayed.
+				 */
+				$extra_links = (array) apply_filters( 'dv_user_menu_links', array(), (int) $current_page_id );
+				foreach ( $extra_links as $link ) {
+					if ( empty( $link['url'] ) || ! isset( $link['label'] ) || '' === (string) $link['label'] ) {
+						continue;
+					}
+					$link_class = trim( 'dv-menu-link ' . ( isset( $link['class'] ) ? (string) $link['class'] : '' ) . ( ! empty( $link['current'] ) ? ' current-page' : '' ) );
+					printf(
+						'<a href="%1$s" class="%2$s">%3$s</a>',
+						esc_url( $link['url'] ),
+						esc_attr( $link_class ),
+						esc_html( $link['label'] )
+					);
+				}
+				?>
 				<?php if ( $profile_url && $profile_url !== home_url() ) : ?>
 					<a href="<?php echo esc_url( $profile_url ); ?>" class="<?php echo esc_attr( $profile_class ); ?>">
 						<?php esc_html_e( 'My Profile', 'dv-private-docs' ); ?>
